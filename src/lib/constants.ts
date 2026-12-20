@@ -3,60 +3,100 @@
 
 import React from "react";
 import {
-  BetweenHorizonalEndIcon,
-  BookDashedIcon,
-  CloudLightning,
+  // ═══ Core ═══
   Layout,
-  ListChecksIcon,
-  Share2,
   Users2,
-  Magnet,
-  Mailbox,
-  BookCopyIcon,
-  Home,
-  BookOpen,
-  PieChart,
-  BarChart3,
-  Folders,
-  Settings,
-  MessageCircleMore,
-  LayoutGrid,
-  BarChartBig,
-  Laptop,
-  Presentation,
-  Frame,
-  Layers3,
-  LibrarySquare,
-  Store,
-  Megaphone,
-  PanelsTopLeft,
-  Mails,
-  TicketPercent,
-  Palette,
-  UsersRound,
-  Blocks,
-  Cpu,
-  GraduationCap,
-  Rocket,
-  Palette as PaletteIcon,
-  Globe,
-  Mail,
-  Wand2,
-  FileText,
-  PenTool,
   CalendarDays,
+  Settings,
+  Share2,
   Headphones,
+  Megaphone,
+  Globe,
+
+  // ═══ Content ═══
+  BookOpen,
+  GraduationCap,
+  MessageSquare,
+
+  // ═══ Commerce ═══
+  ShoppingBag,
+  Receipt,
+  TicketPercent,
+  ShieldCheck,
+  Package,
+
+  // ═══ Billing & Plans ═══
+  Crown,
+  Puzzle,
+  Sparkles,
+  CreditCard,
+  Activity,
+  Wallet,
+
+  // ═══ Website / builders ═══
+  LayoutGrid,
+  BookDashedIcon,
+  PanelsTopLeft,
+  Blocks,
   Inbox,
+  Magnet,
+
+  // ═══ Marketing ═══
+  Mailbox,
+  CloudLightning,
+
+  // ═══ Support ═══
+  ListChecksIcon,
+
+  // ═══ Platform ops ═══
+  Bot,
+  Clock,
+
+  // ═══ Extras from legacy ═══
+  BookCopyIcon,
+  BetweenHorizonalEndIcon,
+
+  // ═══ Student sidebar icons ═══
+  Home,
+  PieChart,
   Award,
   BookMarked,
+  Presentation,
+  Folders,
+  MessageCircleMore,
   UserRound,
-  Wallet,
-  Stars,
-  MessageSquare,
+
+  // ═══ Teacher sidebar icons ═══
+  Palette,
+  Frame,
+  LibrarySquare,
+  PenTool,
+  Wand2,
+  Laptop,
+  Mails,
+  BarChartBig,
+  Mail,
+  Cpu,
+  Store,
+  FileText,
+  Rocket,
+  UsersRound,
+  Palette as PaletteIcon,
+  TrendingUp,
+  BookTextIcon,
+  PresentationIcon,
+  Filter,
+  ContactRound,
 } from "lucide-react";
 import { SidebarItem } from "./types";
 
-// ─── Admin Sidebar (grouped & unique icons) ─────────────────
+// ═══════════════════════════════════════════════════════════════
+// ─── Admin Sidebar ─────────────────────────────────────────────
+// Every existing item preserved. Every shipped module added.
+// Backend-only endpoints are marked `coming_soon` until their UI
+// is built.
+// ═══════════════════════════════════════════════════════════════
+
 export const AdminSidebarItems: SidebarItem[] = [
   {
     name: "Dashboard",
@@ -81,9 +121,93 @@ export const AdminSidebarItems: SidebarItem[] = [
     ],
   },
   {
+    name: "Content",
+    url: "/courses",
+    icon: BookOpen,
+    subItems: [
+      {
+        name: "Course Moderation",
+        url: "/courses",
+        icon: GraduationCap,
+      },
+      {
+        name: "Review Moderation",
+        url: "/review-moderation",
+        icon: MessageSquare,
+      },
+    ],
+  },
+  {
+    name: "Commerce",
+    url: "/orders",
+    icon: ShoppingBag,
+    subItems: [
+      {
+        name: "Orders & Refunds",
+        url: "/orders",
+        icon: Receipt,
+      },
+      {
+        name: "Coupons",
+        url: "/coupons",
+        icon: TicketPercent,
+        status: "coming_soon",
+      },
+      {
+        name: "Entitlements",
+        url: "/entitlements",
+        icon: ShieldCheck,
+        status: "coming_soon",
+      },
+      {
+        name: "Products",
+        url: "/products",
+        icon: Package,
+        status: "coming_soon",
+      },
+    ],
+  },
+  {
     name: "Plans & Pricing",
     url: "/plans-pricing",
     icon: BetweenHorizonalEndIcon,
+    subItems: [
+      {
+        name: "Plans",
+        url: "/plans-pricing",
+        icon: Crown,
+      },
+      {
+        name: "Addons",
+        url: "/plans-pricing/addons",
+        icon: Puzzle,
+      },
+      {
+        name: "Feature Registry",
+        url: "/plans-pricing/features",
+        icon: Sparkles,
+      },
+      {
+        name: "Subscriptions",
+        url: "/plans-pricing/subscriptions",
+        icon: CreditCard,
+      },
+      {
+        name: "Usage Meters",
+        url: "/plans-pricing/usage",
+        icon: Activity,
+      },
+      {
+        name: "Teacher Payouts",
+        url: "/teacher-payouts",
+        icon: Wallet,
+      },
+    ],
+  },
+  {
+    name: "Revenue",
+    url: "/revenue",
+    icon: TrendingUp,   // import from lucide-react
   },
   {
     name: "Website",
@@ -119,6 +243,11 @@ export const AdminSidebarItems: SidebarItem[] = [
         name: "Lead Magnet Builder",
         url: "/lead-magnet",
         icon: Magnet,
+      },
+      {
+        name: "Experience Builder",
+        url: "/experiences",
+        icon: Wand2,
       },
     ],
   },
@@ -160,15 +289,43 @@ export const AdminSidebarItems: SidebarItem[] = [
     name: "Affiliate",
     url: "/affiliate",
     icon: Share2,
+    status: "coming_soon",
   },
   {
     name: "Blogs",
     url: "/blogs",
     icon: BookCopyIcon,
   },
+  {
+    name: "Platform",
+    url: "/settings",
+    icon: Settings,
+    subItems: [
+      {
+        name: "AI Jobs",
+        url: "/course-ai",
+        icon: Bot,
+        status: "coming_soon",
+      },
+      {
+        name: "Cron Jobs",
+        url: "/cron",
+        icon: Clock,
+        status: "coming_soon",
+      },
+      {
+        name: "Settings",
+        url: "/settings",
+        icon: Settings,
+      },
+    ],
+  },
 ];
 
-// ─── Student Sidebar (unchanged) ──────────────────────────
+// ═══════════════════════════════════════════════════════════════
+// ─── Student Sidebar (unchanged) ───────────────────────────────
+// ═══════════════════════════════════════════════════════════════
+
 export const StudentSidebarItems: SidebarItem[] = [
   {
     name: "Dashboard",
@@ -193,7 +350,6 @@ export const StudentSidebarItems: SidebarItem[] = [
         status: "beta",
         minPlan: "free",
       },
-      // ⭐ NEW
       {
         name: "My Reviews",
         url: "/reviews",
@@ -236,7 +392,7 @@ export const StudentSidebarItems: SidebarItem[] = [
     name: "Orders",
     url: "/orders",
     icon: CalendarDays,
-    status: "beta"
+    status: "beta",
   },
   {
     name: "Affiliate",
@@ -279,7 +435,10 @@ export const StudentSidebarItems2: SidebarItem[] = [
   },
 ];
 
-// ─── Teacher Sidebar (unchanged) ──────────────────────────
+// ═══════════════════════════════════════════════════════════════
+// ─── Teacher Sidebar (unchanged) ───────────────────────────────
+// ═══════════════════════════════════════════════════════════════
+
 export const TeacherSidebarItems: SidebarItem[] = [
   {
     name: "Dashboard",
@@ -287,7 +446,6 @@ export const TeacherSidebarItems: SidebarItem[] = [
     icon: Home,
     minPlan: "free_trial",
   },
-
   {
     name: "Affiliate",
     url: "/affiliate",
@@ -349,6 +507,20 @@ export const TeacherSidebarItems: SidebarItem[] = [
         minPlan: "free_trial",
         status: "beta",
       },
+      {
+        name: "E-Book Builder (AI & Manual)",
+        url: "/design-studio/ebook",
+        icon: BookTextIcon,
+        minPlan: "free_trial",
+        status: "beta",
+      },
+      {
+        name: "Presentation Design",
+        url: "/design-studio/presentation",
+        icon: PresentationIcon,
+        minPlan: "free_trial",
+        status: "beta",
+      },
     ],
   },
   {
@@ -390,6 +562,13 @@ export const TeacherSidebarItems: SidebarItem[] = [
         minPlan: "pro",
         status: "coming_soon",
       },
+      {
+        name: "Funnel Builder",
+        url: "/website/funnel",
+        icon: Filter,
+        minPlan: "free_trial",
+        status: "beta",
+      },
     ],
   },
   {
@@ -428,6 +607,13 @@ export const TeacherSidebarItems: SidebarItem[] = [
     icon: Megaphone,
     minPlan: "business",
     subItems: [
+      {
+        name: "CRM / Lead Manager",
+        url: "/marketing/crm",
+        icon: ContactRound,
+        minPlan: "free_trial",
+        status: "beta",
+      },
       {
         name: "Email Marketing",
         url: "/marketing/email-marketing",
@@ -473,7 +659,7 @@ export const TeacherSidebarItems: SidebarItem[] = [
         icon: Rocket,
         minPlan: "free_trial",
         status: "beta",
-      }
+      },
     ],
   },
   {

@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Image as ImageIcon, Loader as Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { BecomeTeacherModal } from "@/app/(dashboard)/student/settings/_components/become-teacher-modal";
+import { BecomeTeacherModal } from "@/components/teacher/become-teacher-modal";
 import api from "@/lib/api";
 import { useAppSelector } from "@/hooks/useRedux";
 

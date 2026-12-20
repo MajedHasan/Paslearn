@@ -52,3 +52,19 @@ He only needs to pay transaction fees 2% from the orders he get from our platfor
 ### Course Module
 Needs to be able to create and sell the courses with the coupon code
 ### Digital files also need to be done for selling
+
+
+
+## Tomorrow or day after tomorrow's tasks
+fix the subscription while applying as a teacher (in the student settings, teacher dashboard, public pricing page etc), 
+fix the features issues of the plan, 
+set a layout or anything that will protect and give the access only for the subscribed plan features,
+admin settings things need to add and use in the public, teacher and students.
+
+# Modification
+* Remove Difficulty from course creation
+* Remove "Media" from course creation and change to "Thumbnail"
+* We need to remove the quiz from the course now and article
+* Remove "Enrollment limits" from the course creation
+* Remove teacher bio from the course creation
+* In the Cart and checkout page, the subscription course didn't handled properly, they feels like the free
